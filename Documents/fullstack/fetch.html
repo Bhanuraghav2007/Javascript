@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>🌦️ Check Weather</h2>
+  <input type="text" id="city" placeholder="Enter city name">
+  <button onclick="getWeather()">Get Weather</button>
+  <p id="result"></p>
+
+  
+  <script>
+    //fetch promise return karta hai 
+    //fectch=API se data fetch karne ke liye use hota hai
+    function getWeather() {
+      let city = document.getElementById("city").value;
+      let url = `https://api.weatherapi.com/v1/current.json?key=YOUR_KEY&q=${city}`;
+
+      fetch(url)
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById("result").innerHTML = 
+            `${data.location.name}: ${data.current.temp_c}°C, ${data.current.condition.text}`;
+        })
+        .catch(error => {
+          document.getElementById("result").innerHTML = "City not found!";
+        });
+    }
+  </script>
+</body>
+</html>

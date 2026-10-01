@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+   .container{
+    font-size:24px;
+    background-color: aquamarine;
+    border:2px solid black;
+padding:10px;
+text-align: center;
+   }
+#time{
+font-family:bold ;
+}
+</style>
+<body>
+
+ <div class="container">
+    time now is:<span id="time1"></span>
+    </div>
+   <script>
+    console.log("time and day is:")
+    // function greet(name,byetext) {
+    //    console.log("Hello,good morning " + name + "!"+byetext);}
+    //     setTimeout(greet, 10000, "harry","have a nice day");
+function displaytime(){
+    time=new Date();
+     time1.innerHTML=time;}
+setInterval(displaytime,1000)
+   </script>
+
+</body>
+</html>

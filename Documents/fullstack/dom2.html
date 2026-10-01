@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body style="background-color: black;color:#ffff;">
+    <div class="parent">
+        <div class="day">Mon</div>
+        <div class="day">tues</div>
+        <div class="day">wednesday</div>
+        <div class="day">Thursday</div>
+    </div>
+
+</body>
+<script>
+    const parent=document.querySelector('.parent')
+    console.log(parent);
+    console.log(parent.children)//isme html collection milega day kA
+    console.log(parent.children[1].innerHTML)//tues o/p hoga
+    for(let i=0;i<parent.children.length;i++){ //foreach nhi chalega kyuki html collection iterable nhi h
+       console.log(parent.children[i].innerTML); //o/p= monday tuesday wednesday thursday
+    }
+    parent.children[1].style.color="Orange"
+    console.log(parent.firstElementChild);//moday wala div
+     console.log(parent.lastElementChild);
+    //  const dayone=document.querySelector('.day')
+    //  console.log(dayone)
+    //  console.log(dayone.parentElement)
+     console.log("NODEs:",parent.childsNodes);
+     
+    </script>
+</html>

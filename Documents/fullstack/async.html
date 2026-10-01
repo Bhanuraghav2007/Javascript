@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>chai aur code</h1>
+    <button id="stop">stop</button>
+</body>
+<script>
+    // setTimeout(function(){
+    //     console.log('bhanu');
+    // },2000); //2 sec baad ye function chalega
+    const saymyname=function(){
+        console.log('bhanu');
+    }   
+setTimeout(saymyname,2000); //2 sec baad ye function chalega
+
+    const changetext=function(){
+        document.querySelector('h1').innerText="tea and code";//bhanu ko chai aur code se change kr diya
+    }
+    //setTimeout(changetext,2000);
+    
+    const changeme=setTimeout(changetext,2000);
+
+   // clearTimeout(changeme); //isse timeout rokh diya ise kisi event pr lagayenge 
+   
+   document.querySelector('#stop').addEventListener('click',function(){
+    clearTimeout(changeme);
+    console.log("stopped");//event ko hone se rok liya
+   });
+</script>
+</html>

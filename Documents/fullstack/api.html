@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const requestUrl='https://api.github.com/users/hiteshchoudhary' ;
+      const xhr = new XMLHttpRequest();//ye ek tarike se HTTP request bhejne ke liye use hota hai ise object banakar
+      xhr.open('GET',requestUrl)//method mtlb kis type ki request bhejni hai GET,POST,PUT,DELETE aur URL jaha bhejni hai
+      //open method ko send method se pehle call karna hoga tabhi request bhej payenge
+      //console.log(xhr.readyState) ;//ready state 0 hoga kyuki abhi request bhejna start ni hua hai ye change hoti rahegi
+      xhr.onreadystatechange = function(){ //jab bhi ready state change hoga tab ye function call hoga
+        console.log(xhr.readyState) ;
+    if(xhr.readyState === 4)  {
+        // const data=this.responseText 
+        const data=JSON.parse(this.responseText)//ye responseText me pura data aajayega jo humne request kiya hai
+        // console.log(typeof data) ;
+        console.log(data.followers);//ye undefined aayega kyuki data string format me hai hume ise object me convert karna padega
+    }
+    }    //open ko call karna padega tabhi request bhej sakte hai
+    //   console.log(xhr.readyState) ;
+      xhr.send();//send method se request bhejte hai 
+    </script>
+</body>
+</html>

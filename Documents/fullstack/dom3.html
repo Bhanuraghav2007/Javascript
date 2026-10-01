@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const div=document.createElement('div');//creating a div element
+       //or adding prop to div
+         div.className='container';
+        //  div.id=math.random();
+         div.setAttribute("title","mydiv");
+         div.style.backgroundColor='yellow';
+         div.style.width='200px';
+          div.innerText="<h1>Hello World</h1>";
+          //YE SB DIV WAGERA ABHI PAGE PR SHOW NHI HUA HAI KYUKI YE ABHI DOM KA PART NHI HAI SRIF MEMORY KE ANDER HAI   
+          //div ko page pr show karne ke liye attach karna padega
+        document.createtextnode("this is a simple div"); 
+         document.body.appendChild(div);//AB WEBPAGE PR SHOQW HOGA
+         console.log(div);
+
+    </script>
+
+</body>
+</html>

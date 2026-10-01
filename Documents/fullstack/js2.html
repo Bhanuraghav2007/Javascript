@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON</title>
+</head>
+<body>
+    <div class="container">
+        <h1>this is a maths object</h1>
+    </div>
+    <script>
+//         function greet(){
+//   console.log("good");
+//         }
+// greet= ()=> {
+//          console.log("good");}
+
+//          let sum=(a,b)=>a+b;
+//          let half=a=>a/2;
+//          settimeout(()=>{
+//  console.log(" we are inside set timeout");
+//          },3000);
+// let m=Math;
+// console.log(m);
+let jsonobj={
+    name:"bhanu",
+    channel:"abb",
+    friend:"bhnau",
+    food:"all",  
+}
+console.log(jsonobj);
+let myjasonstr=JSON.stringify(jsonobj);
+console.log(myjasonstr);
+myjasonstr=myjasonstr.replace('all','kuch')
+console.log(myjasonstr);
+newjasonobj=JSON.parse(myjasonstr);
+console.log(newjasonobj);
+    </script>
+</body>
+</html>

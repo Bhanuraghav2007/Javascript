@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body >
+    <h2>Amazing image</h2>
+    <ul id="image">
+        <li><img width="200px" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/6.png" alt="Image 1" id="Rohit sharma"></li> 
+        <li><img width="200px" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/2.png" alt="Image 2"></li>
+        <li><img width="200px" src="https://documents.iplt20.com/ipl/IPLHeadshot2025/3.png" alt="Image 3"></li>
+        <li><a style="color:blue" href="https://google.com" id="google">google</a></li>
+   <!-- //onclick pr alert bad practice hai iski jagha event listener use karna chahiye-->
+    </ul>
+  <script>
+    //events=ye hamesha kisi activity ke saath hote hain
+    //onclick pr alert ki jagha ye-
+// document.getElementById('Rohit sharma').onclick=function(){
+//     alert('Rohit Sharma is clicked using event listener');
+//   };iski jagha event listener use karte hai kyuki isme bhi kuch problem ho sakti hai jaise ki agar humne onclick pr kuch aur function bhi laga diya to pehla function overwrite ho jayega
+//  aur wo kaam nhi karega isiliye event listener use karte hai
+
+
+// document.getElementById('Rohit sharma').addEventListener('click',function(){ //click-konsa event listen kr rhe ho
+//     alert('Rohit Sharma is clicked using event listener');
+//   });
+
+  //eventobject=event pr kaam krne ke liye eventobject ka use karte hai
+  //type,timestamp,defaultPrevented,addeventlistener ke third parameter ke bare me
+  //target,sourceElement
+  //clientX,clientY,screenX,screenY
+//   document.getElementById('Rohit sharma').addEventListener('click',function(e){
+//     console.log(e);
+//   });
+
+  //event propagation
+  //event bubbling = inner element wali chij pheli chalegi fir outer wali 
+  // and event capturing(true)=isme outer(top) element wali chij pheli chalegi fir inner wali
+//   document.getElementById('image').addEventListener('click',function(e){
+//     console.log('ul clicked');
+//   },false);
+
+//   document.getElementById('Rohit sharma').addEventListener('click',function(e){
+//     console.log('rohit clicked');
+//    //e.stopPropagation(); //-->is se rohit pr click krne pr ul pr click event nhi jayega ,, 'ul clicked'  ye print hogta hamesha pr ab nhi hoga
+//   },false);
+  //bubbling up nicche se upar jata hai
+  //capturing down upar se niche jata hai 
+
+//stop propagation=inner element alag reh jaye aur outer alag
+
+// document.getElementById('Rohit sharma').addEventListener('click',function(e){
+//    console.log('rohit clicked');
+//     e.preventDefault(); //default action ko rokh deta hai
+// },false);
+
+//Activity
+//image par click kare aur img gayab ho jaye
+document.querySelector('#image').addEventListener('click',function(e){
+   console.log(e.target.parentNode) //target means jisme event laga hai isme img pr hai pr parent node se li pr target lg jayega 
+    let removeit=e.target.parentNode 
+    removeit.remove();
+    //better way
+    //  console.log(e.target.tagName) {
+    //   if(e.target.tagName==='IMG'){
+    //     e.target.remove();
+    //   }
+    // }
+});
+</script>  
+</body>
+</html>
